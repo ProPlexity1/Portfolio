@@ -1,6 +1,7 @@
 import { motion, useReducedMotionConfig } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
 import { Contours } from '../art'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { offer, services } from '../content'
 import { flyToId } from '../scroller'
 import { EASE } from '../engine'
@@ -8,12 +9,37 @@ import { BlurIn } from '../ui'
 
 export default function Services() {
   const reduce = useReducedMotionConfig()
+  const row = useRef(null)
+  const [active, setActive] = useState(0)
+
+  // phones show the tiles as a swipeable row; track which one is in view
+  useEffect(() => {
+    const el = row.current
+    if (!el) return
+    const onScroll = () => {
+      const tile = el.firstElementChild
+      if (!tile) return
+      const step = tile.getBoundingClientRect().width + 14
+      setActive(Math.min(services.length - 1, Math.round(el.scrollLeft / step)))
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => el.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const goTo = (i) => {
+    const el = row.current
+    const tile = el?.children[Math.max(0, Math.min(services.length - 1, i))]
+    if (tile) el.scrollTo({ left: tile.offsetLeft - el.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft), behavior: 'smooth' })
+  }
+
   return (
     <section id="services" className="section flex min-h-[150svh] flex-col justify-center py-[20svh]">
       <div className="shell">
         <div className="w-full max-w-[46rem]">
           <BlurIn className="h2">What I build</BlurIn>
           <motion.div
+            ref={row}
+            data-lenis-prevent-touch
             className="bento mt-8"
             initial={reduce ? false : 'hidden'}
             whileInView="shown"
@@ -41,6 +67,22 @@ export default function Services() {
               )
             })}
           </motion.div>
+
+          <div className="mt-3 flex items-center justify-between sm:hidden">
+            <div className="flex gap-1.5" aria-hidden="true">
+              {services.map((s, i) => (
+                <span key={s.title} className={`dot ${i === active ? 'dot-on' : ''}`} />
+              ))}
+            </div>
+            <div className="flex gap-2">
+              <button type="button" className="icon-btn" aria-label="Previous service" disabled={active === 0} onClick={() => goTo(active - 1)}>
+                <ArrowLeft className="size-4" />
+              </button>
+              <button type="button" className="icon-btn" aria-label="Next service" disabled={active === services.length - 1} onClick={() => goTo(active + 1)}>
+                <ArrowRight className="size-4" />
+              </button>
+            </div>
+          </div>
 
           <motion.article
             className="panel panel-solid offer mt-4"

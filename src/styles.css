@@ -923,3 +923,11 @@ html::-webkit-scrollbar { display: none; }
   .section p { text-shadow: 0 1px 12px rgb(7 19 24 / 0.6); }
   .section .panel p { text-shadow: none; }
 }
+
+/* swipe row: let the browser pan both ways, and give iOS momentum */
+@media (max-width: 639px) {
+  .bento { touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
+}
+.dot { width: 6px; height: 6px; border-radius: 999px; background: rgb(234 242 242 / 0.3); transition: width 0.3s var(--ease), background 0.3s; }
+.dot-on { width: 18px; background: var(--color-glacier); }
+.icon-btn:disabled { opacity: 0.35; }
