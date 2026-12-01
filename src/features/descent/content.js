@@ -49,6 +49,17 @@ export const services = [
   { icon: PlugZap, title: 'API integration', description: 'Payments, forms, databases and third-party tools wired into one workflow.' },
 ]
 
+// The small-business offer. Keep in sync with the outreach emails.
+export const offer = {
+  eyebrow: 'For small businesses',
+  title: 'A new website, live in a week',
+  price: '$499',
+  priceNote: 'one-time',
+  monthly: 'Optional hosting and updates: $39/month',
+  points: ['Built for phones first', 'Quote form straight to your inbox', 'Your reviews and photos up front', 'Set up to show in local Google searches'],
+  cta: 'Get a free mockup',
+}
+
 export const projects = [
   {
     id: 'storix',

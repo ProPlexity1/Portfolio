@@ -905,3 +905,21 @@ html::-webkit-scrollbar { display: none; }
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ---------- phone fixes ---------- */
+.offer { padding: 1.5rem; border-color: rgb(111 209 201 / 0.3); }
+@media (min-width: 640px) { .offer { padding: 2rem; } }
+
+@media (max-width: 1023px) {
+  /* solid top bar so headings never slide under the logo and the chip */
+  .hud-top {
+    height: calc(4.25rem + env(safe-area-inset-top));
+    background: linear-gradient(180deg, rgb(7 19 24 / 0.94) 0%, rgb(7 19 24 / 0.88) 72%, rgb(7 19 24 / 0) 100%);
+  }
+  /* the right-edge trail collided with cards and read as stray marks */
+  .trail-m { display: none; }
+  /* darker wash so body text stays readable over the bright snow */
+  .stage-shade { background: linear-gradient(180deg, rgb(7 19 24 / 0.45), rgb(7 19 24 / 0.66) 45%, rgb(7 19 24 / 0.84)); }
+  .section p { text-shadow: 0 1px 12px rgb(7 19 24 / 0.6); }
+  .section .panel p { text-shadow: none; }
+}
